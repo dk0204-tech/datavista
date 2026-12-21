@@ -3,8 +3,8 @@ import gsap from 'gsap';
 import { useMediaQuery } from '../../hooks/useEnvironment';
 
 /**
- * Custom crosshair cursor. Only active on fine-pointer devices.
- * Interactive elements opt in with `data-cursor="LABEL"` (or an empty value).
+ * Minimal custom cursor for fine-pointer devices: a soft ring, a small dot,
+ * and an optional short label on elements with `data-cursor="LABEL"`.
  */
 export function Cursor() {
   const fine = useMediaQuery('(hover: hover) and (pointer: fine)');
@@ -24,10 +24,10 @@ export function Cursor() {
     document.documentElement.classList.add('has-cursor');
     gsap.set([ring, dot], { xPercent: -50, yPercent: -50, x: window.innerWidth / 2, y: window.innerHeight / 2 });
 
-    const ringX = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3' });
-    const ringY = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3' });
-    const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power2' });
-    const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power2' });
+    const ringX = gsap.quickTo(ring, 'x', { duration: 0.4, ease: 'power3' });
+    const ringY = gsap.quickTo(ring, 'y', { duration: 0.4, ease: 'power3' });
+    const dotX = gsap.quickTo(dot, 'x', { duration: 0.1, ease: 'power2' });
+    const dotY = gsap.quickTo(dot, 'y', { duration: 0.1, ease: 'power2' });
 
     let active: Element | null = null;
 
@@ -43,19 +43,19 @@ export function Cursor() {
       if (target) {
         const text = target.getAttribute('data-cursor') || '';
         label.textContent = text;
-        gsap.to(ring, { scale: text ? 2.1 : 1.55, rotate: 45, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(ring, { scale: text ? 1.9 : 1.4, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
         gsap.to(label, { opacity: text ? 1 : 0, duration: 0.2, overwrite: 'auto' });
         gsap.to(dot, { scale: 0.4, duration: 0.25, overwrite: 'auto' });
       } else {
-        gsap.to(ring, { scale: 1, rotate: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(ring, { scale: 1, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
         gsap.to(label, { opacity: 0, duration: 0.15, overwrite: 'auto' });
         gsap.to(dot, { scale: 1, duration: 0.25, overwrite: 'auto' });
       }
     };
-    const onDown = () => gsap.to(ring, { scale: 0.82, duration: 0.15, overwrite: 'auto' });
+    const onDown = () => gsap.to(ring, { scale: 0.8, duration: 0.15, overwrite: 'auto' });
     const onUp = () => {
       const text = active?.getAttribute('data-cursor') || '';
-      gsap.to(ring, { scale: text ? 2.1 : active ? 1.55 : 1, duration: 0.25, overwrite: 'auto' });
+      gsap.to(ring, { scale: text ? 1.9 : active ? 1.4 : 1, duration: 0.25, overwrite: 'auto' });
     };
     const onLeave = () => {
       root.style.opacity = '0';
@@ -88,12 +88,8 @@ export function Cursor() {
       aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-[200] opacity-0 mix-blend-difference"
     >
-      <div ref={ringRef} className="absolute left-0 top-0 h-9 w-9">
-        <div className="absolute inset-0 rounded-full border border-white/80" />
-        <span className="absolute left-1/2 top-0 h-2 w-px -translate-x-1/2 bg-white/80" />
-        <span className="absolute bottom-0 left-1/2 h-2 w-px -translate-x-1/2 bg-white/80" />
-        <span className="absolute left-0 top-1/2 h-px w-2 -translate-y-1/2 bg-white/80" />
-        <span className="absolute right-0 top-1/2 h-px w-2 -translate-y-1/2 bg-white/80" />
+      <div ref={ringRef} className="absolute left-0 top-0 h-7 w-7">
+        <div className="absolute inset-0 rounded-full border border-white/75" />
       </div>
       <div ref={dotRef} className="absolute left-0 top-0 h-1 w-1 rounded-full bg-white" />
       <span

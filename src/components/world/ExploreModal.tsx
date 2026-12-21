@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import type { Mission } from '../../data/events';
-import { formatLat, formatLng } from '../../lib/utils';
 import { ShaderImage } from '../ui/ShaderImage';
 import { Magnetic } from '../ui/Magnetic';
 
@@ -36,19 +35,16 @@ export function ExploreModal({ mission, accepted, onClose, onRegister }: Explore
       />
 
       <div
-        className="relative z-10 flex max-h-[94svh] w-full max-w-5xl flex-col overflow-hidden border border-cream/15 bg-[#0d0910] shadow-[0_60px_140px_-40px_rgba(0,0,0,0.9)]"
+        className="relative z-10 flex max-h-[94svh] w-full max-w-5xl flex-col overflow-hidden border border-cream/12 bg-[#080b16] shadow-[0_60px_140px_-40px_rgba(0,0,0,0.9)]"
         style={{ animation: 'explore-in .65s cubic-bezier(0.16,1,0.3,1) both' }}
       >
         <div className="relative aspect-[16/10] max-h-[56svh] w-full shrink-0 overflow-hidden md:aspect-[16/8]">
           <ShaderImage key={m.id} src={m.image} alt={`${m.locationLabel} — ${m.name}`} className="absolute inset-0 h-full w-full" reveal intensity={1.25} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0910] via-[#0d0910]/25 to-[#0d0910]/40" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b16] via-[#080b16]/25 to-[#080b16]/40" />
 
           <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2">
-            <span className="t-mono-sm border px-2.5 py-1.5" style={{ borderColor: `${m.accent}88`, color: m.accent, background: 'rgba(10,7,12,0.55)' }}>
-              EXPLORING · {m.code}
-            </span>
-            <span className="t-mono-sm border border-cream/20 bg-ink/55 px-2.5 py-1.5 text-cream/70">
-              {formatLat(m.coords.lat)} · {formatLng(m.coords.lng)}
+            <span className="t-mono-sm border px-2.5 py-1.5" style={{ borderColor: `${m.accent}88`, color: m.accent, background: 'rgba(8,11,22,0.6)' }}>
+              DESTINATION · {m.code}
             </span>
           </div>
 
@@ -70,7 +66,7 @@ export function ExploreModal({ mission, accepted, onClose, onRegister }: Explore
                 DESTINATION {m.number} — {m.district}
               </div>
               <h2 className="t-display mt-1 text-[clamp(2.4rem,7vw,5.4rem)] leading-[0.86] text-cream drop-cap-shadow">{m.name}</h2>
-              <p className="t-editorial mt-1 text-lg text-peach md:text-xl">{m.tagline}</p>
+              <p className="t-tagline mt-1.5 text-base text-peach md:text-lg">{m.tagline}</p>
             </div>
             <span className="hidden shrink-0 font-display text-[clamp(4rem,9vw,7rem)] leading-none text-cream/15 md:block" aria-hidden="true">
               {m.number}
@@ -82,7 +78,7 @@ export function ExploreModal({ mission, accepted, onClose, onRegister }: Explore
           <div className="min-w-0">
             <div className="t-mono-sm text-cream/50">LOCATION</div>
             <div className="t-condensed mt-1 text-lg tracking-[0.16em] text-cream">{m.locationLabel}</div>
-            <p className="mt-2 max-w-xl text-sm font-light leading-relaxed tracking-wide text-cream/70">{m.description}</p>
+            <p className="t-body mt-2 max-w-xl text-cream/70">{m.description}</p>
             <p className="t-mono-sm mt-3 text-amber/80">SAMPLE DATA · {m.date.toUpperCase()} · {m.venue.toUpperCase()}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
@@ -98,7 +94,7 @@ export function ExploreModal({ mission, accepted, onClose, onRegister }: Explore
                 style={
                   accepted
                     ? { background: 'transparent', color: m.accent, borderColor: `${m.accent}99`, boxShadow: 'none' }
-                    : { background: `linear-gradient(180deg, ${m.accent}, ${m.accent}cc)`, color: '#1b070c' }
+                    : undefined
                 }
               >
                 {accepted ? '✓ MARKED — WITHDRAW' : m.ctaLabel}

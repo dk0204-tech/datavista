@@ -28,7 +28,7 @@ function MissionPanel({
         <div className="flex items-center gap-3">
           <span className="h-px w-8" style={{ background: mission.accent }} />
           <span className="t-mono" style={{ color: mission.accent }}>
-            OPERATION {mission.number} — {mission.district}
+DESTINATION {mission.number} — {mission.district}
           </span>
         </div>
         <h3
@@ -42,8 +42,8 @@ function MissionPanel({
             </span>
           ))}
         </h3>
-        <p className="t-editorial mt-4 text-xl text-peach md:text-2xl">{mission.tagline}</p>
-        <p className="mt-4 max-w-md text-sm font-light leading-relaxed tracking-wide text-cream/75 md:text-base">{mission.description}</p>
+        <p className="t-tagline mt-4 text-lg text-peach md:text-xl">{mission.tagline}</p>
+        <p className="t-body mt-4 max-w-md text-cream/75">{mission.description}</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <span className="t-mono-sm border border-cream/20 px-2.5 py-1.5 text-cream/55">SAMPLE BRIEFING</span>
@@ -58,10 +58,9 @@ function MissionPanel({
               type="button"
               onClick={() => onAccept(mission)}
               className="btn-primary"
-              data-cursor="ACCEPT"
-              style={{ background: `linear-gradient(180deg, ${mission.accent}, ${mission.accent}cc)`, color: '#1b070c' }}
+              data-cursor="REGISTER"
             >
-              ACCEPT MISSION
+              {mission.ctaLabel}
               <svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true">
                 <path d="M1 6h12M9 1.5 13.5 6 9 10.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -75,7 +74,7 @@ function MissionPanel({
       <div className="relative mt-10 w-full lg:mt-0 lg:w-[60%] lg:pt-16">
         <div className="relative">
           <span
-            className="pointer-events-none absolute right-4 top-3 z-20 font-display text-[clamp(3.6rem,15vw,6rem)] leading-none text-cream/90 lg:left-0 lg:right-auto lg:-left-8 lg:-top-12 lg:text-[clamp(4.5rem,11vw,9rem)] lg:text-cream lg:mix-blend-difference"
+            className="t-numeral pointer-events-none absolute right-4 top-3 z-20 text-[clamp(3.6rem,15vw,6rem)] lg:left-auto lg:right-auto lg:-left-6 lg:-top-12 lg:text-[clamp(4.5rem,11vw,9rem)]"
             aria-hidden="true"
           >
             {mission.number}
@@ -179,25 +178,27 @@ export function MissionsSection() {
       id="missions"
       ref={sectionRef}
       className="relative bg-gradient-to-b from-ink via-ink/95 to-ink lg:h-[100svh] lg:overflow-hidden"
-      aria-label="Scene 04 — The Missions"
+      aria-label="Scene 06 — The Missions"
     >
       <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_15%_0%,rgba(255,106,85,0.16),transparent_55%)] lg:block" />
 
       {/* desktop pinned header */}
-      <div className="pointer-events-none absolute left-14 top-24 z-20 hidden lg:block">
-        <div className="t-mono text-peach">SCENE 04 — THE MISSIONS</div>
-        <div className="t-display mt-2 text-5xl text-cream">FOUR WAYS IN.</div>
+      <div className="pointer-events-none absolute left-14 top-[88px] z-20 hidden lg:block">
+        <div className="t-mono text-peach">SCENE 06 — THE MISSIONS</div>
+        <div className="t-wordmark mt-1 text-5xl text-cream">FOUR WAYS IN.</div>
+        <div className="t-condensed mt-2 text-xs tracking-[0.28em] text-cream/70">CHOOSE A DESTINATION</div>
       </div>
 
       {/* mobile / tablet header */}
       <div className="relative z-10 px-5 pt-28 lg:hidden">
         <div className="flex items-center gap-3">
           <span className="h-px w-8 bg-coral" />
-          <span className="t-mono text-peach">SCENE 04 — THE MISSIONS</span>
+          <span className="t-mono text-peach">SCENE 06 — THE MISSIONS</span>
         </div>
-        <h2 className="t-display mt-3 text-[clamp(2.8rem,13vw,5rem)] leading-[0.86] text-cream">FOUR WAYS IN.</h2>
-        <p className="mt-4 max-w-md text-sm font-light leading-relaxed tracking-wide text-cream/70">
-          Choose your operation. Every destination is a different way into the data.
+        <h2 className="t-wordmark mt-3 text-[clamp(2.8rem,13vw,5rem)] text-cream">FOUR WAYS IN.</h2>
+        <div className="t-condensed mt-3 text-xs tracking-[0.28em] text-cream/70">CHOOSE A DESTINATION</div>
+        <p className="t-body mt-4 max-w-md text-cream/70">
+          Four event categories. Four places in the city. Pick the one that fits you.
         </p>
       </div>
 

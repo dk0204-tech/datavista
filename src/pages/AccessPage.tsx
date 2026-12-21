@@ -221,18 +221,16 @@ export default function AccessPage() {
       {/* ---------- cinematic background ---------- */}
       <div className="pointer-events-none absolute inset-0">
         <img
-          src="/assets/scenes/coast-sunset.jpg"
+          src="/assets/scenes/scene-night.jpg"
           alt=""
-          className="h-full w-full scale-110 object-cover opacity-45 blur-[3px]"
-          style={{ animation: 'access-drift 34s ease-in-out infinite alternate' }}
+          className="h-full w-full scale-105 object-cover opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1c0a18]/90 via-[#2a0a16]/70 to-[#0b0710]/95" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_10%,rgba(255,120,80,0.22),transparent_55%)]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1024]/92 via-[#24123c]/78 to-[#07080d]/96" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_15%,rgba(255,61,110,0.18),transparent_55%)]" />
       </div>
       <div className="grain pointer-events-none absolute inset-0 z-10 overflow-hidden" />
       <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(5,4,8,0.6)_100%)]" />
-      <style>{`@keyframes access-drift { from { transform: scale(1.1) translate3d(-1.5%, 0, 0); } to { transform: scale(1.18) translate3d(1.5%, -1.5%, 0); } }
-        @keyframes auth-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      <style>{`@keyframes auth-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes stamp-in { 0% { opacity: 0; transform: scale(1.5) rotate(-8deg); } 60% { opacity: 1; transform: scale(0.96) rotate(-3deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }`}</style>
 
       {/* ---------- top HUD strip ---------- */}
@@ -240,7 +238,7 @@ export default function AccessPage() {
         <Link to="/" className="flex items-center gap-3 text-cream" aria-label="DATAVISTA landing" data-cursor="BACK">
           <Logo />
           <span className="hidden h-4 w-px bg-cream/20 sm:block" />
-          <span className="t-mono-sm hidden text-cream/60 sm:block">STAGE 02 — ACCESS TERMINAL</span>
+          <span className="t-mono-sm hidden text-cream/60 sm:block">SIGN IN OR CREATE AN ACCOUNT</span>
         </Link>
         <div className="flex items-center gap-4">
           <SoundToggle />
@@ -259,33 +257,33 @@ export default function AccessPage() {
       <main className="relative z-20 flex min-h-[calc(100svh-150px)] items-center justify-center px-4 pb-14 pt-4 md:px-8 md:pb-20 md:pt-8">
         <div className="access-card grid w-full max-w-[1080px] overflow-hidden border border-cream/15 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.85)] lg:grid-cols-[0.82fr_1fr]">
           {/* ============ left — burgundy editorial panel ============ */}
-          <aside className="access-side relative hidden flex-col justify-between overflow-hidden bg-gradient-to-b from-burgundy-deep via-burgundy to-[#200812] p-9 lg:flex xl:p-11">
-            <div className="pointer-events-none absolute inset-0 opacity-30">
-              <img src="/assets/scenes/coast-sunset.jpg" alt="" className="h-full w-full object-cover mix-blend-luminosity" />
-              <div className="absolute inset-0 bg-gradient-to-b from-burgundy-deep/70 via-burgundy/60 to-burgundy-deep" />
+          <aside className="access-side relative hidden flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1a1030] via-[#3a1550] to-[#0a1024] p-9 lg:flex xl:p-11">
+            <div className="pointer-events-none absolute inset-0 opacity-40">
+              <img src="/assets/scenes/scene-night.jpg" alt="" className="h-full w-full object-cover mix-blend-luminosity" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#1a1030]/80 via-[#3a1550]/65 to-[#0a1024]" />
             </div>
             <div className="relative">
-              <div className="t-mono-sm text-peach/90">VISTA BAY NETWORK · CLEARANCE LEVEL 01</div>
-              <h1 className="t-display mt-6 text-[clamp(3rem,4.6vw,4.7rem)] leading-[0.86] text-cream">
+              <div className="t-mono-sm text-peach/90">DATA VISTA · TDA · MIT MANIPAL</div>
+              <h1 className="t-wordmark mt-6 text-[clamp(3rem,4.4vw,4.4rem)] text-cream">
                 YOUR CITY
                 <br />
                 NEEDS A
                 <br />
-                <span className="text-coral">PASSPORT.</span>
+                <span className="text-peach">PASSPORT.</span>
               </h1>
-              <p className="mt-6 max-w-sm text-sm font-light leading-relaxed tracking-wide text-cream/75">
-                One terminal. One profile. Register your crew, then take the keys to Vista Bay and pick your missions.
+              <p className="t-body mt-6 max-w-sm text-cream/75">
+                Create a demo profile, open the event map and save the events you want to attend.
               </p>
             </div>
 
             <ol className="relative mt-10 space-y-4">
               {[
-                ['01', 'Create your demo profile', 'Name, team and crew size.'],
-                ['02', 'Open the world grid', 'Four destinations across the coast.'],
-                ['03', 'Register for missions', 'Your picks stay in this browser.'],
+                ['01', 'Create your demo profile', 'Name, team and team size.'],
+                ['02', 'Open the event map', 'Four destinations across the coast.'],
+                ['03', 'Save your events', 'Your picks stay in this browser.'],
               ].map(([n, t, s]) => (
                 <li key={n} className="flex items-start gap-4">
-                  <span className="t-mono-sm mt-1 w-7 shrink-0 text-coral">{n}</span>
+                  <span className="t-mono-sm mt-1 w-7 shrink-0 text-peach">{n}</span>
                   <div>
                     <div className="t-condensed text-sm tracking-[0.18em] text-cream">{t}</div>
                     <div className="mt-0.5 text-xs font-light tracking-wide text-cream/55">{s}</div>
@@ -300,7 +298,7 @@ export default function AccessPage() {
           {/* ============ right — cream form panel ============ */}
           <section className="relative bg-cream text-burgundy-deep">
             <div className="flex items-center justify-between border-b border-burgundy/15 px-6 py-4 md:px-10">
-              <div className="t-mono text-burgundy/70">DATAVISTA // TERMINAL</div>
+              <div className="t-mono text-burgundy/70">DATAVISTA · ACCOUNT</div>
               <div className="t-mono-sm flex items-center gap-2 text-burgundy/55">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c8472f] opacity-60" />
@@ -313,9 +311,9 @@ export default function AccessPage() {
             <div className="px-6 py-7 md:px-10 md:py-9">
               {/* compact mobile brand */}
               <div className="mb-6 lg:hidden">
-                <div className="t-mono-sm text-burgundy/55">STAGE 02 — ACCESS TERMINAL</div>
+                <div className="t-mono-sm text-burgundy/55">SIGN IN OR CREATE AN ACCOUNT</div>
                 <h1 className="t-display mt-2 text-4xl leading-none text-burgundy-deep">
-                  YOUR CITY NEEDS A <span className="text-[#c8472f]">PASSPORT.</span>
+                  YOUR CITY NEEDS A <span className="text-[#c8326a]">PASSPORT.</span>
                 </h1>
               </div>
 
@@ -334,11 +332,11 @@ export default function AccessPage() {
                   <p className="t-mono mt-3 text-burgundy/65">{success.sub}</p>
                   <div className="mt-7 w-full max-w-sm border border-burgundy/20 bg-cream-warm/60 px-5 py-4 text-left">
                     <div className="flex justify-between gap-4 border-b border-burgundy/10 pb-2">
-                      <span className="field-label">PILOT</span>
+                      <span className="field-label">NAME</span>
                       <span className="t-condensed text-sm tracking-[0.14em] text-burgundy-deep">{success.name}</span>
                     </div>
                     <div className="flex justify-between gap-4 pt-2">
-                      <span className="field-label">CREW</span>
+                      <span className="field-label">TEAM</span>
                       <span className="t-condensed text-sm tracking-[0.14em] text-burgundy-deep">{success.team}</span>
                     </div>
                   </div>
@@ -379,8 +377,8 @@ export default function AccessPage() {
                   {view === 'signin' && (
                     <form key="signin" noValidate onSubmit={handleSignIn} className="space-y-6" style={{ animation: 'auth-in .45s cubic-bezier(0.16,1,0.3,1)' }}>
                       <div>
-                        <div className="t-editorial text-2xl text-burgundy">Welcome back to the coast.</div>
-                        <p className="mt-1 text-sm font-light tracking-wide text-burgundy/65">Sign in to open the world grid.</p>
+                        <div className="t-tagline text-xl text-burgundy">Welcome back.</div>
+                        <p className="mt-1 text-sm text-burgundy/65">Sign in to open your profile and the event map.</p>
                       </div>
 
                       <div>
@@ -459,8 +457,8 @@ export default function AccessPage() {
                   {view === 'register' && (
                     <form key="register" noValidate onSubmit={handleRegister} className="space-y-5" style={{ animation: 'auth-in .45s cubic-bezier(0.16,1,0.3,1)' }}>
                       <div>
-                        <div className="t-editorial text-2xl text-burgundy">New in town? Get a key.</div>
-                        <p className="mt-1 text-sm font-light tracking-wide text-burgundy/65">This creates a labelled demo profile on this device only.</p>
+                        <div className="t-tagline text-xl text-burgundy">Create your demo profile.</div>
+                        <p className="mt-1 text-sm text-burgundy/65">This creates a labelled demo profile on this device only.</p>
                       </div>
 
                       <div>
@@ -620,8 +618,8 @@ export default function AccessPage() {
                   {view === 'forgot' && (
                     <form key="forgot" noValidate onSubmit={handleForgot} className="space-y-6" style={{ animation: 'auth-in .45s cubic-bezier(0.16,1,0.3,1)' }}>
                       <div>
-                        <div className="t-editorial text-2xl text-burgundy">Lost the key?</div>
-                        <p className="mt-1 text-sm font-light tracking-wide text-burgundy/65">
+                        <div className="t-tagline text-xl text-burgundy">Reset your password.</div>
+                        <p className="mt-1 text-sm text-burgundy/65">
                           Enter your email. A live build would send a secure reset link.
                         </p>
                       </div>

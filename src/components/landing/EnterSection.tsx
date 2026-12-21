@@ -50,18 +50,18 @@ export function EnterSection({ onEnter, onBackToTop }: EnterSectionProps) {
       id="enter"
       ref={rootRef}
       className="relative flex min-h-[135svh] flex-col justify-between overflow-hidden bg-gradient-to-b from-ink/75 via-ink/30 to-ink/95"
-      aria-label="Scene 05 — Enter the World"
+      aria-label="Scene 07 — Enter the World"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,106,85,0.12),transparent_60%)]" />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-10 pt-32 text-center">
         <div className="flex items-center gap-3">
           <span className="h-px w-8 bg-coral" />
-          <span className="t-mono text-peach">SCENE 05 — ENTER THE WORLD</span>
+          <span className="t-mono text-peach">SCENE 07 — ENTER THE WORLD</span>
           <span className="h-px w-8 bg-coral" />
         </div>
 
-        <h2 className="t-display mt-7 text-[clamp(2.75rem,10vw,10rem)] leading-[0.86] text-cream drop-cap-shadow">
+        <h2 className="t-wordmark mt-7 text-[clamp(2.75rem,9.5vw,9.5rem)] text-cream">
           {SITE.finalLines.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.05em]">
               <span className={`enter-line block ${i === 2 ? 'text-coral' : ''}`}>{line}</span>

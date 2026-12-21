@@ -38,17 +38,17 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
         tabIndex={open ? 0 : -1}
       />
       <aside
-        aria-label="Pilot profile"
+        aria-label="Account panel"
         aria-hidden={!open}
         className={cn(
-          'hud-panel fixed right-0 top-0 z-50 flex h-full w-[min(410px,100vw)] flex-col border-l border-cream/15 transition-transform duration-700 ease-cinema',
+          'hud-panel fixed right-0 top-0 z-[55] flex h-full w-[min(410px,100vw)] flex-col border-l border-cream/15 transition-transform duration-700 ease-cinema',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
       >
         <div className="flex items-center justify-between border-b border-cream/10 px-6 py-5">
           <div>
-            <div className="t-mono text-peach/90">PILOT PROFILE</div>
-            <div className="t-display mt-1 text-2xl text-cream">YOUR DOSSIER</div>
+            <div className="t-mono text-peach/90">PROFILE</div>
+            <div className="t-display mt-1 text-2xl text-cream">YOUR ACCOUNT</div>
           </div>
           <button
             type="button"
@@ -67,7 +67,7 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
           {user ? (
             <>
               <div className="flex items-center gap-4">
-                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-b from-coral to-burgundy font-display text-xl text-cream">
+                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-b from-sunset to-magenta font-display text-xl text-cream">
                   {initials(user.name)}
                 </div>
                 <div className="min-w-0">
@@ -82,9 +82,9 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
               <dl className="mt-6 border-t border-cream/10">
                 {(
                   [
-                    ['CREW', user.teamName],
-                    ['CREW SIZE', `${user.teamSize} ${user.teamSize === 1 ? 'member' : 'members'}`],
-                    ['ACCESS VIA', user.method === 'register' ? 'Demo registration' : 'Demo sign-in'],
+                    ['TEAM', user.teamName],
+                    ['TEAM SIZE', `${user.teamSize} ${user.teamSize === 1 ? 'member' : 'members'}`],
+                    ['SIGNED IN VIA', user.method === 'register' ? 'Demo registration' : 'Demo sign-in'],
                     ['SESSION STARTED', new Date(user.startedAt).toLocaleString()],
                   ] as const
                 ).map(([k, v]) => (
@@ -97,12 +97,12 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
 
               <div className="mt-7">
                 <div className="flex items-center justify-between">
-                  <div className="t-mono text-cream/70">MISSIONS MARKED</div>
+                  <div className="t-mono text-cream/70">SAVED EVENTS</div>
                   <span className="t-mono-sm text-cream/40">{user.accepted.length} / {MISSIONS.length}</span>
                 </div>
                 {user.accepted.length === 0 ? (
                   <p className="mt-3 border border-dashed border-cream/15 px-4 py-5 text-center text-sm font-light tracking-wide text-cream/55">
-                    No missions marked yet. Close this panel, pick a destination on the map and open its briefing.
+                    No saved events yet. Close this panel, pick a destination on the map and open its details.
                   </p>
                 ) : (
                   <ul className="mt-3 space-y-2">
@@ -137,8 +137,8 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
               </div>
 
               <div className="mt-8 flex flex-col gap-2.5">
-                <Link to="/" className="btn-primary justify-center !py-3.5" data-cursor="REPLAY">
-                  REPLAY OPENING SEQUENCE
+                <Link to="/" className="btn-primary justify-center !py-3.5" data-cursor="HOME">
+                  BACK TO HOME
                 </Link>
                 <button type="button" onClick={onSignOut} className="btn-ghost justify-center !py-3.5" data-cursor="SIGN OUT">
                   END DEMO SESSION
@@ -152,15 +152,15 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
                   ?
                 </div>
                 <div>
-                  <div className="font-display text-2xl leading-tight text-cream">GUEST PILOT</div>
+                  <div className="font-display text-2xl leading-tight text-cream">GUEST</div>
                   <div className="font-mono text-[11px] tracking-wide text-cream/60">Not signed in · browsing as guest</div>
                 </div>
               </div>
               <p className="mt-6 text-sm font-light leading-relaxed tracking-wide text-cream/70">
-                You can explore every destination and read every briefing. Sign in at the demo terminal to mark missions in your dossier.
+                You can explore every destination and read every event detail. Sign in to save events to your demo profile.
               </p>
               <Link to={`/access?next=${encodeURIComponent('/world')}`} className="btn-primary mt-6 w-full justify-center !py-3.5" data-cursor="SIGN IN">
-                SIGN IN TO MARK MISSIONS
+                SIGN IN TO SAVE EVENTS
               </Link>
             </>
           )}
@@ -168,7 +168,7 @@ export function ProfilePanel({ open, user, onClose, onSignOut, onResetDemo, onWi
           <div className="mt-8 border-t border-cream/10 pt-5">
             <div className="flex items-center justify-between gap-4">
               <Logo />
-              <span className="t-mono-sm text-cream/40">STAGE 03 — WORLD GRID</span>
+              <span className="t-mono-sm text-cream/40">VISTA BAY · EVENT MAP</span>
             </div>
             <p className="t-mono-sm mt-3 leading-relaxed text-cream/40">{SITE.demoNotice}</p>
             {user && (

@@ -31,7 +31,7 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
       aria-hidden={!open}
       className={cn(
         'hud-panel fixed z-40 flex flex-col overflow-hidden transition-transform duration-700 ease-cinema',
-        'inset-x-0 bottom-0 max-h-[78svh] rounded-t-[22px] border-t border-cream/15',
+        'inset-x-0 bottom-0 max-h-[78svh] rounded-t-xl border-t border-cream/12',
         'lg:inset-x-auto lg:bottom-auto lg:right-0 lg:top-0 lg:h-full lg:max-h-none lg:w-[456px] lg:rounded-none lg:border-l lg:border-t-0',
         open ? 'translate-y-0 lg:translate-x-0' : 'translate-y-[105%] lg:translate-x-[105%] lg:translate-y-0',
       )}
@@ -48,12 +48,12 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
               reveal
               intensity={1.1}
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120c14] via-[#120c14]/30 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/30 to-transparent" />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-ink/70 to-transparent" />
 
             <div className="absolute left-5 top-4 flex items-center gap-2.5">
-              <span className="h-2 w-2 rounded-full" style={{ background: m.accent, boxShadow: `0 0 12px ${m.accent}` }} />
-              <span className="t-mono-sm text-cream/85">MISSION BRIEFING</span>
+              <span className="h-2 w-2 rounded-full" style={{ background: m.accent }} />
+              <span className="t-mono-sm text-cream/85">DESTINATION</span>
               <span className="t-mono-sm text-cream/40">·</span>
               <span className="t-mono-sm" style={{ color: m.accent }}>
                 {m.code}
@@ -92,15 +92,15 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
               {m.category.toUpperCase()}
             </div>
             <h2 className="t-display mt-1.5 text-[clamp(2.4rem,8vw,3.4rem)] leading-[0.88] text-cream">{m.name}</h2>
-            <p className="t-editorial mt-2 text-lg text-peach">{m.tagline}</p>
-            <p className="mt-3 text-sm font-light leading-relaxed tracking-wide text-cream/75">{m.description}</p>
+            <p className="t-tagline mt-2 text-base text-peach">{m.tagline}</p>
+            <p className="t-body mt-3 text-cream/75">{m.description}</p>
 
-            {/* objectives */}
+            {/* highlights */}
             <div className="mt-5">
-              <div className="t-mono-sm text-cream/45">OBJECTIVES</div>
+              <div className="t-mono-sm text-cream/45">HIGHLIGHTS</div>
               <ul className="mt-2 space-y-1.5">
                 {m.objectives.map((o) => (
-                  <li key={o} className="flex items-start gap-2.5 text-sm font-light tracking-wide text-cream/85">
+                  <li key={o} className="flex items-start gap-2.5 text-sm leading-relaxed text-cream/85">
                     <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: m.accent }} />
                     {o}
                   </li>
@@ -122,7 +122,7 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
               ).map(([label, value]) => (
                 <div key={label} className="flex items-start justify-between gap-4 border-b border-cream/10 py-2.5">
                   <span className="t-mono-sm w-24 shrink-0 pt-0.5 text-cream/45">{label}</span>
-                  <span className="text-right text-sm font-light tracking-wide text-cream/90">{value}</span>
+                  <span className="text-right text-sm leading-relaxed text-cream/90">{value}</span>
                 </div>
               ))}
             </div>
@@ -133,15 +133,15 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
           </div>
 
           {/* ---------- actions ---------- */}
-          <div className="shrink-0 border-t border-cream/12 bg-[#0d0910]/85 px-5 py-4 backdrop-blur-md lg:px-6">
+          <div className="shrink-0 border-t border-cream/12 bg-[#080b16]/90 px-5 py-4 backdrop-blur-md lg:px-6">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => onExplore(m)}
                 className="btn-ghost flex-1 justify-center !py-3.5"
-                data-cursor="EXPLORE"
+                data-cursor="DESTINATION"
               >
-                EXPLORE AREA
+                VIEW DESTINATION
               </button>
               <Magnetic className="flex-1" strength={0.18}>
                 <button
@@ -152,7 +152,7 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
                   style={
                     accepted
                       ? { background: 'transparent', color: m.accent, borderColor: `${m.accent}99`, boxShadow: 'none' }
-                      : { background: `linear-gradient(180deg, ${m.accent}, ${m.accent}cc)`, color: '#1b070c' }
+                      : undefined
                   }
                 >
                   {accepted ? (
@@ -172,9 +172,9 @@ export function MissionPanel({ mission, accepted, isGuest, onClose, onExplore, o
             </div>
             <p className="t-mono-sm mt-3 text-center text-cream/40">
               {isGuest
-                ? 'GUEST VIEW · SIGN IN AT THE DEMO TERMINAL TO MARK THIS MISSION'
+                ? 'GUEST VIEW · SIGN IN TO SAVE THIS EVENT'
                 : accepted
-                  ? 'SAVED IN YOUR DEMO DOSSIER — THIS BROWSER ONLY'
+                  ? 'SAVED TO YOUR DEMO PROFILE — THIS BROWSER ONLY'
                   : 'DEMO REGISTRATION · NOTHING IS SENT TO A SERVER'}
             </p>
           </div>

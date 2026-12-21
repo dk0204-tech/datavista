@@ -2,7 +2,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffec
 import gsap from 'gsap';
 import { getMission, MISSIONS, type Mission, type MissionId } from '../../data/events';
 import { SITE } from '../../data/site';
-import { cn, formatLat, formatLng } from '../../lib/utils';
+import { cn } from '../../lib/utils';
 
 export interface MapHandle {
   zoomIn: () => void;
@@ -27,8 +27,6 @@ interface Camera {
 const HOME = { x: 54, y: 83 };
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 2.9;
-const COMPASS_PX_PER_DEG = 3;
-const COMPASS_CENTER = 150;
 
 const DISTRICTS = [
   { label: 'MARINA DISTRICT', x: 22, y: 60 },
@@ -48,11 +46,6 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
 ) {
   const vpRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
-  const latRef = useRef<HTMLSpanElement>(null);
-  const lngRef = useRef<HTMLSpanElement>(null);
-  const zoomRef = useRef<HTMLSpanElement>(null);
-  const bearingRef = useRef<HTMLSpanElement>(null);
-  const compassRef = useRef<HTMLDivElement>(null);
 
   const [size, setSize] = useState({ vw: 1280, vh: 720 });
   const [dragging, setDragging] = useState(false);
@@ -92,26 +85,9 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
 
   const apply = useCallback(() => {
     const c = cam.current;
-    const g = geoRef.current;
-    if (worldRef.current) {
+      if (worldRef.current) {
       worldRef.current.style.transform = `translate3d(${c.tx.toFixed(2)}px, ${c.ty.toFixed(2)}px, 0) scale(${c.zoom.toFixed(4)})`;
     }
-    const fx = 0.5 - c.tx / (c.zoom * g.w);
-    const fy = 0.5 - c.ty / (c.zoom * g.h);
-    const lat = SITE.map.latTop - fy * SITE.map.latSpan;
-    const lng = SITE.map.lngLeft + fx * SITE.map.lngSpan;
-    if (latRef.current) latRef.current.textContent = formatLat(lat);
-    if (lngRef.current) lngRef.current.textContent = formatLng(lng);
-    if (zoomRef.current) zoomRef.current.textContent = `${c.zoom.toFixed(2)}×`;
-    // bearing from home base to the map centre
-    const bx = (fx - HOME.x / 100) * g.w;
-    const by = (fy - HOME.y / 100) * g.h;
-    const brg = (Math.atan2(bx, -by) * 180) / Math.PI;
-    const wrapped = ((brg % 360) + 360) % 360;
-    if (compassRef.current) {
-      compassRef.current.style.transform = `translate3d(${COMPASS_CENTER - (wrapped + 360) * COMPASS_PX_PER_DEG}px, 0, 0)`;
-    }
-    if (bearingRef.current) bearingRef.current.textContent = `${String(Math.round(wrapped)).padStart(3, '0')}°`;
   }, []);
 
   const animateTo = useCallback(
@@ -332,17 +308,10 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
             style={{
               background:
                 'radial-gradient(ellipse 28% 18% at 30% 40%, rgba(10,8,24,0.55), transparent 70%), radial-gradient(ellipse 22% 16% at 72% 62%, rgba(10,8,24,0.5), transparent 70%)',
-              animation: 'cloud-drift 46s ease-in-out infinite alternate',
             }}
           />
 
           <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {[10, 20, 30, 40, 50, 60, 70, 80, 90].map((v) => (
-              <g key={v}>
-                <line x1={v} y1="0" x2={v} y2="100" stroke="rgba(243,231,211,0.06)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                <line x1="0" y1={v} x2="100" y2={v} stroke="rgba(243,231,211,0.06)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-              </g>
-            ))}
             {route && (
               <>
                 <polyline
@@ -380,64 +349,22 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
           </div>
 
           {/* destination markers */}
-          {MISSIONS.map((m, i) => (
-            <Marker key={m.id} mission={m} index={i} selected={selectedId === m.id} onSelect={onSelect} />
+          {MISSIONS.map((m) => (
+            <Marker key={m.id} mission={m} selected={selectedId === m.id} onSelect={onSelect} />
           ))}
       </div>
 
-      {/* ---------------- vignette + scanlines ---------------- */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(7,6,10,0.62)_100%)]" />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{ backgroundImage: 'repeating-linear-gradient(0deg, rgba(243,231,211,0.6) 0 1px, transparent 1px 3px)' }}
-      />
-
-      {/* ---------------- compass ---------------- */}
-      <div className="pointer-events-none absolute left-1/2 top-[70px] z-20 hidden -translate-x-1/2 sm:block" data-hud>
-        <div className="hud-panel relative h-11 w-[300px] overflow-hidden rounded-full px-3">
-          <div className="absolute inset-y-0 left-1/2 z-10 w-px -translate-x-1/2 bg-coral" />
-          <div className="absolute inset-y-0 left-1/2 z-10 -top-0 h-full w-0 -translate-x-1/2">
-            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rotate-45 bg-coral" />
-          </div>
-          <div className="absolute inset-0 overflow-hidden">
-            <div ref={compassRef} className="absolute left-0 top-0 flex h-full items-center will-change-transform" style={{ transform: 'translate3d(150px,0,0)', width: 540 * COMPASS_PX_PER_DEG }}>
-              {Array.from({ length: 73 }, (_, idx) => {
-                const angle = ((idx - 24) * 15) % 360;
-                const deg = (angle + 360) % 360;
-                const names: Record<number, string> = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
-                const name = names[deg];
-                const left = (idx + 24) * 15 * COMPASS_PX_PER_DEG;
-                return (
-                  <span key={idx}>
-                    <span
-                      className={cn('absolute top-1/2 -translate-y-1/2 bg-cream/35', name ? 'h-3 w-px' : 'h-1.5 w-px')}
-                      style={{ left }}
-                    />
-                    {name && (
-                      <span
-                        className={cn(
-                          't-mono-sm absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
-                          name === 'N' ? 'text-coral' : 'text-cream/75',
-                        )}
-                        style={{ left: left + 7 }}
-                      >
-                        {name}
-                      </span>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d0910] via-transparent to-[#0d0910]" />
-        </div>
-        <div className="t-mono-sm mt-2 text-center text-cream/55">
-          BEARING <span ref={bearingRef}>000°</span> · NORTH-UP GRID
-        </div>
-      </div>
+      {/* ---------------- vignette ---------------- */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(7,6,10,0.55)_100%)]" />
 
       {/* ---------------- zoom controls ---------------- */}
-      <div className="absolute right-4 top-[70px] z-20 flex flex-col gap-px overflow-hidden rounded-md border border-cream/15 bg-ink/70 backdrop-blur-md sm:right-6" data-hud>
+      <div
+        className={cn(
+          'absolute right-4 top-[70px] z-20 flex flex-col gap-px overflow-hidden rounded-md border border-cream/15 bg-ink/70 backdrop-blur-md transition-[right] duration-700 ease-cinema sm:right-6',
+          panelOpen && 'md:right-[476px]',
+        )}
+        data-hud
+      >
         {[
           { label: '+', aria: 'Zoom in', fn: () => zoomBy(1.35) },
           { label: '−', aria: 'Zoom out', fn: () => zoomBy(1 / 1.35) },
@@ -456,22 +383,6 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
         ))}
       </div>
 
-      {/* ---------------- coordinates readout ---------------- */}
-      <div className="pointer-events-none absolute bottom-4 left-4 z-20 sm:bottom-6 sm:left-6" data-hud>
-        <div className="t-mono-sm text-cream/45">VISTA BAY — WORLD GRID</div>
-        <div className="mt-1.5 flex items-baseline gap-3">
-          <span ref={latRef} className="t-condensed text-lg tabular-nums tracking-[0.14em] text-cream sm:text-xl">
-            {formatLat(SITE.map.latTop - 0.5 * SITE.map.latSpan)}
-          </span>
-          <span ref={lngRef} className="t-condensed text-lg tabular-nums tracking-[0.14em] text-cream sm:text-xl">
-            {formatLng(SITE.map.lngLeft + 0.5 * SITE.map.lngSpan)}
-          </span>
-        </div>
-        <div className="t-mono-sm mt-1 text-cream/45">
-          ZOOM <span ref={zoomRef}>1.00×</span> · ELEV 124 M
-        </div>
-      </div>
-
       {/* ---------------- interaction hint ---------------- */}
       <div
         className={cn(
@@ -484,11 +395,6 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
       </div>
 
       <style>{`
-        @keyframes cloud-drift { from { transform: translate3d(-4%, -2%, 0); } to { transform: translate3d(5%, 3%, 0); } }
-        @keyframes route-dash { to { stroke-dashoffset: -10; } }
-        .route-line { animation: route-dash 1.1s linear infinite; }
-        @keyframes lock-in { from { opacity: 0; transform: scale(1.9) rotate(35deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
-        @keyframes lock-spin { to { transform: rotate(360deg); } }
         @keyframes marker-drop { from { opacity: 0; transform: translate(-50%, -160%) scale(0.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
       `}</style>
     </div>
@@ -500,12 +406,10 @@ export const MapViewport = forwardRef<MapHandle, MapViewportProps>(function MapV
 /* -------------------------------------------------------------------------- */
 function Marker({
   mission,
-  index,
   selected,
   onSelect,
 }: {
   mission: Mission;
-  index: number;
   selected: boolean;
   onSelect: (id: MissionId) => void;
 }) {
@@ -524,21 +428,15 @@ function Marker({
       style={{
         left: `${mission.map.x}%`,
         top: `${mission.map.y}%`,
-        animation: `marker-drop .7s cubic-bezier(0.16,1,0.3,1) ${0.25 + index * 0.12}s both`,
+        animation: 'marker-drop .6s cubic-bezier(0.16,1,0.3,1) both',
       }}
     >
-      {/* pulse rings */}
+      {/* outer ring */}
       {!selected && (
-        <>
-          <span
-            className="absolute inset-1 animate-pulse-ring rounded-full border"
-            style={{ borderColor: `${mission.accent}cc`, animationDuration: '2.6s', animationDelay: `${index * 0.5}s` }}
-          />
-          <span
-            className="absolute inset-1 animate-pulse-ring rounded-full border"
-            style={{ borderColor: `${mission.accent}88`, animationDuration: '2.6s', animationDelay: `${index * 0.5 + 1.3}s` }}
-          />
-        </>
+        <span
+          className="absolute inset-1.5 rounded-full border opacity-70 transition-transform duration-500 group-hover:scale-110"
+          style={{ borderColor: `${mission.accent}88` }}
+        />
       )}
 
       {/* core */}
@@ -551,28 +449,20 @@ function Marker({
           borderColor: mission.accent,
           color: selected ? '#140812' : mission.accent,
           background: selected ? mission.accent : 'rgba(12,8,14,0.9)',
-          boxShadow: selected ? `0 0 0 5px ${mission.accent}33, 0 0 38px ${mission.accent}aa` : `0 0 0 4px ${mission.accent}22, 0 0 20px ${mission.accent}55`,
+          boxShadow: selected ? `0 0 0 4px ${mission.accent}33` : '0 3px 12px rgba(0,0,0,0.55)',
         }}
       >
         {mission.number}
       </span>
 
-      {/* target lock */}
+      {/* selection brackets */}
       {selected && (
-        <span className="pointer-events-none absolute left-1/2 top-1/2 h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 md:h-[88px] md:w-[88px]" aria-hidden="true">
-          <span
-            className="absolute inset-0 rounded-full border border-dashed"
-            style={{ borderColor: `${mission.accent}aa`, animation: 'lock-spin 16s linear infinite' }}
-          />
-          <span
-            className="absolute inset-0"
-            style={{ animation: 'lock-in .6s cubic-bezier(0.16,1,0.3,1) both', color: mission.accent }}
-          >
-            <span className="absolute left-0 top-0 h-3.5 w-3.5 border-l-2 border-t-2 border-current" />
-            <span className="absolute right-0 top-0 h-3.5 w-3.5 border-r-2 border-t-2 border-current" />
-            <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-current" />
-            <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b-2 border-r-2 border-current" />
-          </span>
+        <span className="pointer-events-none absolute left-1/2 top-1/2 h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 md:h-[88px] md:w-[88px]" aria-hidden="true" style={{ color: mission.accent }}>
+          <span className="absolute inset-0 rounded-full border border-dashed opacity-70" style={{ borderColor: `${mission.accent}80` }} />
+          <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-current" />
+          <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-current" />
+          <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-current" />
+          <span className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-current" />
         </span>
       )}
 

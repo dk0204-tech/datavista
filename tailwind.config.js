@@ -7,9 +7,9 @@ export default {
         ink: '#07060a',
         charcoal: '#120e14',
         burgundy: {
-          DEFAULT: '#43101f',
-          deep: '#2a0a16',
-          soft: '#5c1a2c',
+          DEFAULT: '#3a1a4e',
+          deep: '#1a0f2c',
+          soft: '#52266a',
         },
         cream: {
           DEFAULT: '#f3e7d3',
@@ -25,11 +25,18 @@ export default {
         turquoise: '#3fd0c9',
         neonred: '#ff3b4e',
         plum: '#3b1d3f',
+        neonpink: '#ff3d8b',
+        neoncyan: '#38e8ff',
+        magenta: '#ff3d8b',
+        navy: '#0a1024',
+        purple: '#5b2a86',
+        sunset: '#ff8a3d',
       },
       fontFamily: {
-        display: ['Anton', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        display: ['"Passion One"', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        wordmark: ['"Passion One"', 'Impact', 'sans-serif'],
+        body: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
         condensed: ['"Oswald Variable"', 'Oswald', '"Arial Narrow"', 'sans-serif'],
-        editorial: ['"Playfair Display"', 'Georgia', 'serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       letterSpacing: {

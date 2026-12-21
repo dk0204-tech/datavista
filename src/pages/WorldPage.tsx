@@ -3,7 +3,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { getMission, MISSIONS, type Mission, type MissionId } from '../data/events';
 import { useAuth } from '../context/AuthContext';
 import { useSound } from '../context/SoundContext';
-import { useEnvironment } from '../hooks/useEnvironment';
 import { cn } from '../lib/utils';
 import { Logo } from '../components/ui/Logo';
 import { SoundToggle } from '../components/ui/SoundToggle';
@@ -27,7 +26,6 @@ export default function WorldPage() {
   const [params, setParams] = useSearchParams();
   const { user, ready, signOut, resetDemo, acceptMission, withdrawMission } = useAuth();
   const { play } = useSound();
-  const env = useEnvironment();
 
   const [selectedId, setSelectedId] = useState<MissionId | null>(() => {
     const initial = params.get('mission');
@@ -37,8 +35,6 @@ export default function WorldPage() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [labelsOn, setLabelsOn] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
-  const [booting, setBooting] = useState(!env.reducedMotion);
-  const [booted, setBooted] = useState(env.reducedMotion);
 
   const mapRef = useRef<MapHandle>(null);
   const toastTimer = useRef<number | undefined>(undefined);
@@ -46,17 +42,6 @@ export default function WorldPage() {
   const selectedMission = getMission(selectedId) ?? null;
   const exploreMission = getMission(exploreId) ?? null;
   const accepted = useCallback((id: string) => !!user?.accepted.includes(id), [user]);
-
-  /* ---------------- world grid boot sequence ---------------- */
-  useEffect(() => {
-    if (env.reducedMotion) return;
-    const t1 = window.setTimeout(() => setBooted(true), 850);
-    const t2 = window.setTimeout(() => setBooting(false), 1650);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, [env.reducedMotion]);
 
   /* ---------------- toast helper ---------------- */
   const showToast = useCallback((message: string) => {
@@ -110,11 +95,11 @@ export default function WorldPage() {
       if (user.accepted.includes(m.id)) {
         withdrawMission(m.id);
         play('click');
-        showToast(`${m.shortName} removed from your demo dossier.`);
+        showToast(`${m.shortName} removed from your saved events.`);
       } else {
         acceptMission(m.id);
         play('confirm');
-        showToast(`${m.shortName} marked in your demo dossier. Saved in this browser only.`);
+        showToast(`${m.shortName} saved to your demo profile. This browser only.`);
       }
     },
     [acceptMission, navigate, play, ready, showToast, user, withdrawMission],
@@ -171,13 +156,18 @@ export default function WorldPage() {
       <div className="grain pointer-events-none absolute inset-0 z-20 overflow-hidden" />
 
       {/* ---------------- top HUD ---------------- */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 px-3 py-3 md:px-5 md:py-4">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-lg border border-cream/10 bg-ink/55 px-3 py-2 backdrop-blur-md">
+      <header
+        className={cn(
+          'pointer-events-none absolute inset-x-0 top-0 z-50 flex items-start justify-between gap-3 px-3 py-3 transition-[padding] duration-700 ease-cinema md:px-5 md:py-4',
+          selectedMission ? 'md:pr-[476px]' : 'md:pr-5',
+        )}
+      >
+        <div className="pointer-events-auto flex items-center gap-3 rounded-md border border-cream/10 bg-[#0a0f1e]/60 px-3 py-2 backdrop-blur-md">
           <Link to="/" aria-label="DATAVISTA landing" data-cursor="LANDING" className="text-cream">
             <Logo />
           </Link>
           <span className="hidden h-4 w-px bg-cream/20 md:block" />
-          <span className="t-mono-sm hidden text-cream/60 md:block">STAGE 03 — WORLD GRID · VISTA BAY</span>
+          <span className="t-mono-sm hidden text-cream/60 md:block">VISTA BAY · EVENT MAP</span>
         </div>
 
         <div className="pointer-events-auto flex items-center gap-1.5 md:gap-2">
@@ -205,12 +195,12 @@ export default function WorldPage() {
               setProfileOpen(true);
               play('open');
             }}
-            aria-label="Open pilot profile"
+            aria-label="Open account panel"
             aria-expanded={profileOpen}
             data-cursor="PROFILE"
             className="flex items-center gap-2.5 rounded-full border border-cream/15 bg-ink/60 py-1 pl-1 pr-3 text-left backdrop-blur-md transition-colors hover:border-peach/70"
           >
-            <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-b from-coral to-burgundy font-display text-[11px] text-cream">
+            <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-b from-sunset to-magenta font-display text-[11px] text-cream">
               {user ? initialsOf(user.name) : '?'}
               {acceptedCount > 0 && (
                 <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-turquoise px-1 font-mono text-[9px] font-semibold text-ink">
@@ -220,7 +210,7 @@ export default function WorldPage() {
             </span>
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="t-mono-sm !tracking-[0.18em] text-cream">{profileLabel}</span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-cream/45">{user ? 'DEMO PILOT' : 'SIGN IN'}</span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-cream/45">{user ? 'DEMO PROFILE' : 'GUEST'}</span>
             </span>
           </button>
         </div>
@@ -289,7 +279,7 @@ export default function WorldPage() {
         onWithdraw={(id) => {
           withdrawMission(id);
           play('click');
-          showToast('Mission removed from your demo dossier.');
+          showToast('Event removed from your saved events.');
         }}
         onOpenMission={handleOpenMission}
       />
@@ -310,24 +300,6 @@ export default function WorldPage() {
         )}
       </div>
 
-      {/* ---------------- world grid boot overlay ---------------- */}
-      {booting && (
-        <div
-          className={cn(
-            'pointer-events-none absolute inset-0 z-[75] flex flex-col items-center justify-center bg-ink transition-opacity duration-700',
-            booted ? 'opacity-0' : 'opacity-100',
-          )}
-          aria-hidden="true"
-        >
-          <div className="t-mono text-peach/90">STAGE 03 — WORLD GRID</div>
-          <div className="mt-3 font-display text-[clamp(2rem,6vw,4.5rem)] leading-none tracking-[0.16em] text-cream">ESTABLISHING UPLINK</div>
-          <div className="relative mt-6 h-px w-[min(300px,70vw)] overflow-hidden bg-cream/15">
-            <div className="absolute inset-y-0 left-0 w-1/2 animate-[boot-slide_0.9s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-coral to-transparent" />
-          </div>
-          <div className="t-mono-sm mt-4 text-cream/45">MAPPING DESTINATIONS · 04 LOCATIONS FOUND</div>
-          <style>{`@keyframes boot-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(220%); } }`}</style>
-        </div>
-      )}
     </div>
   );
 }
